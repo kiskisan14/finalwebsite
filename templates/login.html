@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Pan de Espesyal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body>
+  <header>Pan de Espesyal</header>
+
+  <nav>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav>
+
+  <main class="login-main">
+    <div class="login-box">
+      <h2>Login to Your Account</h2>
+      <form action="{{ url_for('do_login') }}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      {% if error %}
+      <p style="color: red; text-align: center;">{{ error }}</p>
+      {% endif %}
+
+      <p class="register-text">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" class="register-link">Register here</a>
+      </p>
+    </div>
+
+    <div class="reviews-box">
+      <h2>What Our Customers Say</h2>
+      <div class="reviews-carousel">
+
+        <div class="review active">
+          <p class="review-text">“The best pandesal I’ve ever tasted! Fresh and soft every morning.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="review-author">– Duke Lawrence Sanders</p>
+        </div>
+
+        <div class="review">
+          <p class="review-text">“Their Spanish bread is heavenly. Always worth the trip!”</p>
+          <p class="stars">★★★★☆</p>
+          <p class="review-author">– Solene Clemente</p>
+        </div>
+
+        <div class="review">
+          <p class="review-text">“Affordable and delicious. Perfect for family merienda.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="review-author">– Rovina Desamero</p>
+        </div>
+
+         <div class="review">
+          <p class="review-text">“Andwae Maldo, grabe ba naman mga products nila dito. Ansasarap!”</p>
+          <p class="stars">★★★★★</p>
+          <p class="review-author">– Deib Lohr Enrile</p>
+        </div>
+
+         <div class="review">
+          <p class="review-text">“Napakasara talaga dito goisss!”</p>
+          <p class="stars">★★★★★</p>
+          <p class="review-author">– Elora Chin Valencia</p>
+        </div>
+
+         <div class="review">
+          <p class="review-text">“Magaling talaga magluto si Kian. Crush ko pa naman yan haha.”</p>
+          <p class="stars">★★★★★</p>
+          <p class="review-author">– Troy Jefferson Dela Paz</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Pan de Espesyal. All rights reserved.
+  </footer>
+
+<script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+
+</body>
+</html>

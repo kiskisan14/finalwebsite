@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Place Your Order | Breada Specialla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+
+</head>
+<body data-order-complete="{{ 'true' if confirmation else 'false' }}">
+
+<header>Place Your Order</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  {% if confirmation %}
+    <div class="order-confirmation">
+      <h3>Thank you! Your order has been placed.</h3>
+      <p>Order #{{ order.id }} | {{ order.product_name }}</p>
+      <p>Status: {{ order.status }}</p>
+    </div>
+  {% elif error %}
+    <div class="order-error">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <h2>Order Summary</h2>
+  <div class="order-summary" id="orderSummary">
+    <!-- Order items will be dynamically inserted here -->
+  </div>
+
+  <div class="total-section" id="totalSection">
+    <!-- Total price will appear here -->
+  </div>
+
+  <h2>Delivery Details</h2>
+  <form id="orderForm" action="{{ url_for('checkout') }}" method="POST">
+
+    <!-- Product info hidden fields -->
+    <input type="hidden" name="product_name" id="product_name">
+    <input type="hidden" name="quantity" id="quantity">
+    <input type="hidden" name="total_price" id="total_price">
+    <input type="hidden" name="order_payload" id="order_payload">
+
+    <label for="full_name">Full Name *</label>
+    <input type="text" id="full_name" name="full_name" required>
+
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number *</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="address">Delivery Address *</label>
+    <textarea id="address" name="address" rows="3" required></textarea>
+
+    <label for="city">City *</label>
+    <input type="text" id="city" name="city" required>
+
+    <label for="postal_code">Postal Code *</label>
+    <input type="text" id="postal_code" name="postal_code" required>
+
+    <label for="delivery_date">Preferred Delivery Date *</label>
+    <input type="date" id="delivery_date" name="delivery_date" required>
+
+    <label for="payment">Payment Method *</label>
+    <select id="payment" name="payment_method" required>
+      <option value="">Select one</option>
+      <option value="Cash on Delivery">Cash on Delivery</option>
+      <option value="GCash">GCash</option>
+      <option value="Credit/Debit Card">Credit/Debit Card</option>
+    </select>
+
+    <button type="submit">Submit Order</button>
+  </form>
+</main>
+
+<footer>
+  &copy; 2025 Breada Specialla. All Rights Reserved.
+</footer>
+
+<script src="{{ url_for('static', filename='js/checkout.js') }}" defer></script>
+
+</body>
+</html>

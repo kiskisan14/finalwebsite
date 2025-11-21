@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - Pan de Espesyal</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="{{ url_for('static', filename='customer.css') }}">
+</head>
+
+<body>
+
+  <header>
+    <h1>Welcome, <span id="customerName">{{ username or 'Customer' }}</span>!</h1>
+  </header>
+
+  <nav>
+      <a href="{{ url_for('logout') }}" class="logout-btn" onclick="return confirmLogout()">Logout</a>
+  </nav>
+
+  <main>
+
+    <section class="profile-card">
+      <h2>Profile Information</h2>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+      <p><strong>Address:</strong> <span id="profileAddress"></span></p>
+      <p><strong>City:</strong> <span id="profileCity"></span></p>
+    </section>
+
+    <section class="orders-section">
+      <h2>Your Orders</h2>
+      <div id="ordersList" class="orders-list">
+        <!-- Orders inserted by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/customer.js') }}" defer></script>
+</body>
+</html>

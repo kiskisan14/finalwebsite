@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Breada Specialla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }} ">
+
+</head>
+
+<body>
+  <header>Admin Dashboard</header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="{{ url_for('manage_accounts') }}" class="account-btn">Users</a>
+    <a href="{{ url_for('logout') }}" class="logout-btn" onclick="return confirmLogout()">Logout</a>
+
+  </nav>
+
+  <main>
+    <h2>Manage Orders</h2>
+
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="orderTableBody">
+        {% if orders %}
+          {% for order in orders %}
+            {% set ns = namespace(summary=[]) %}
+            {% for item in order.items %}
+              {% set ns.summary = ns.summary + [item.quantity ~ "× " ~ item.product_name] %}
+            {% endfor %}
+            {% set product_display = ns.summary|length and ns.summary|join(', ') or order.product_name %}
+            <tr data-order-row
+                data-customer="{{ order.full_name }}"
+                data-product="{{ product_display }}"
+                data-quantity="{{ order.quantity }}"
+                data-total="₱{{ '%.2f' % order.total_price }}"
+                data-payment="{{ order.payment_method }}"
+                data-delivery="{{ order.delivery_date }}"
+                data-status="{{ order.status }}"
+                data-email="{{ order.email }}"
+                data-phone="{{ order.phone }}"
+                data-address="{{ order.address }}, {{ order.city }} {{ order.postal_code }}">
+              <td>#{{ order.id }}</td>
+              <td>{{ order.full_name }}</td>
+              <td>{{ product_display }}</td>
+              <td>{{ order.quantity }}</td>
+              <td>₱{{ '%.2f' % order.total_price }}</td>
+              <td>{{ order.status }}</td>
+              <td class="action-cell">
+                <button class="view-btn" type="button">View</button>
+                <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}">
+                  <select name="status" onchange="this.form.submit()">
+                    {% for status in order_status_choices %}
+                      <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="7" style="text-align:center; padding:15px;">No orders found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <section class="inventory-section">
+      <h2>Product Inventory</h2>
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Update Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if products %}
+            {% for product in products %}
+              <tr>
+                <td>{{ product.name }}</td>
+                <td>₱{{ '%.2f' % product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ 'Active' if product.is_active else 'Disabled' }}</td>
+                <td>
+                  <form method="POST" action="{{ url_for('update_product_stock', product_id=product.id) }}">
+                    <input type="number" name="stock" min="0" value="{{ product.stock }}" required>
+                    <button type="submit">Save</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" style="text-align:center; padding:15px;">No products yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+
+      <h3>Add Product</h3>
+      <form class="add-product-form" method="POST" action="{{ url_for('add_product') }}">
+        <input type="text" name="name" placeholder="Product Name" required>
+        <input type="number" name="price" step="0.01" min="0" placeholder="Price" required>
+        <input type="number" name="stock" min="0" placeholder="Stock" required>
+        <button type="submit">Add Product</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal">Close</button>
+      <h3>Order Details</h3>
+      <p><strong>Customer:</strong> <span id="modalCustomer"></span></p>
+      <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+      <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+      <p><strong>Product:</strong> <span id="modalProduct"></span></p>
+      <p><strong>Quantity:</strong> <span id="modalQuantity"></span></p>
+      <p><strong>Total:</strong> <span id="modalTotal"></span></p>
+      <p><strong>Address:</strong> <span id="modalAddress"></span></p>
+      <p><strong>Payment:</strong> <span id="modalPayment"></span></p>
+      <p><strong>Delivery Date:</strong> <span id="modalDelivery"></span></p>
+      <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Pan de Espesyal. Admin Panel.
+  </footer>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+
+</body>
+</html>

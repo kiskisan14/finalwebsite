@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Freshly Baked Products | Breada Specialla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='products.css') }} ">
+
+</head>
+<body>
+
+  <header>Our Products</header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section>
+    <h2>Freshly Baked Every Day</h2>
+    <p>Explore our delightful range of bread — from classic loaves to sweet and specialty creations.</p>
+
+    <div class="category-buttons">
+      <button class="btn" onclick="filterProducts('all')">All</button>
+      <button class="btn" onclick="filterProducts('classic')">Classic</button>
+      <button class="btn" onclick="filterProducts('sweet')">Sweet</button>
+      <button class="btn" onclick="filterProducts('specialty')">Specialty</button>
+      <button class="btn" onclick="filterProducts('best-seller')">Best Seller</button>
+    </div>
+
+
+    <div class="product-grid">
+      <div class="product-card classic">
+        <img src="../static/images/bread-1.jpg" alt="Sourdough Bread">
+        <h3>Sourdough Bread</h3>
+        <p>Crusty on the outside, tangy and airy on the inside.</p>
+        <div class="price">₱335.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-2.jpg" alt="Pain Au Levain">
+        <h3>Pain Au Levain</h3>
+        <p>Hearty and flavorful, made with natural wild yeast.</p>
+        <div class="price">₱75.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-4.jpg" alt="Simit">
+        <h3>Simit</h3>
+        <p>Turkish sesame-encrusted bread with a crispy crust.</p>
+        <div class="price">₱39.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-5.jpg" alt="Sliced Bread">
+        <h3>Sliced Bread</h3>
+        <p>Soft, versatile, and perfect for toast or sandwiches.</p>
+        <div class="price">₱223.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-10.jpeg" alt="Multigrain Bread">
+        <h3>Multigrain Bread</h3>
+        <p>Loaded with whole grains for flavor, crunch, and nutrition.</p>
+        <div class="price">₱260.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+            <div class="product-card classic">
+        <img src="../static/images/bread-26.jpg" alt="Ciabatta">
+        <h3>Ciabatta</h3>
+        <p>Rustic Italian bread with a crisp crust and light, airy texture inside.</p>
+        <div class="price">₱210.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-27.jpg" alt="Baguette">
+        <h3>Baguette</h3>
+        <p>Traditional French loaf known for its golden crust and chewy center.</p>
+        <div class="price">₱180.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-28.jpg" alt="Whole Wheat Bread">
+        <h3>Whole Wheat Bread</h3>
+        <p>Healthy, hearty bread made with 100% whole wheat flour and natural grains.</p>
+        <div class="price">₱245.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-29.jpg" alt="Focaccia Bread">
+        <h3>Focaccia Bread</h3>
+        <p>Soft, dimpled Italian bread brushed with olive oil and sea salt—perfect for dipping.</p>
+        <div class="price">₱230.50</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card classic">
+        <img src="../static/images/bread-30.jpg" alt="English Muffins">
+        <h3>English Muffins</h3>
+        <p>Light, round bread with a fluffy inside—perfect for breakfast sandwiches.</p>
+        <div class="price">₱195.75</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-3.jpg" alt="French Croissants">
+        <h3>French Croissants</h3>
+        <p>Buttery, flaky, and golden – a classic French favorite.</p>
+        <div class="price">₱447.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-6.jpg" alt="Babka">
+        <h3>Babka</h3>
+        <p>Swirled with rich chocolate or cinnamon – a decadent treat.</p>
+        <div class="price">₱68.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-7.jpg" alt="Banana Bread">
+        <h3>Banana Bread</h3>
+        <p>Moist and sweet with real ripe bananas and a hint of vanilla.</p>
+        <div class="price">₱267.79</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-8.jpg" alt="Melonpan">
+        <h3>Melonpan</h3>
+        <p>Japanese sweet bun with a cookie crust and soft center.</p>
+        <div class="price">₱50.25</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-16.jpg" alt="Cinnamon Roll">
+        <h3>Cinnamon Roll</h3>
+        <p>Soft, fluffy roll swirled with cinnamon sugar and topped with sweet glaze.</p>
+        <div class="price">₱89.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-17.jpg" alt="Strawberry Danish">
+        <h3>Strawberry Danish</h3>
+        <p>Flaky pastry filled with fresh strawberry jam and cream cheese.</p>
+        <div class="price">₱110.75</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-18.jpg" alt="Chocolate Brioche">
+        <h3>Chocolate Brioche</h3>
+        <p>Rich and buttery brioche bread with swirls of smooth chocolate filling.</p>
+        <div class="price">₱135.50</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-19.jpg" alt="Pineapple Bun">
+        <h3>Pineapple Bun</h3>
+        <p>Famous Hong Kong treat with a golden, crunchy top and soft interior.</p>
+        <div class="price">₱72.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-20.jpg" alt="Nutella Twist">
+        <h3>Nutella Twist</h3>
+        <p>Deliciously braided pastry filled with creamy Nutella spread.</p>
+        <div class="price">₱118.25</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet">
+        <img src="../static/images/bread-21.jpg" alt="Ube Cheese Pandesal">
+        <h3>Ube Cheese Pandesal</h3>
+        <p>Soft Filipino bread filled with creamy ube halaya and melted cheese.</p>
+        <div class="price">₱10.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-9.jpg" alt="Hot Cross Bun">
+        <h3>Hot Cross Bun</h3>
+        <p>Spiced bun studded with currants and marked with a cross.</p>
+        <div class="price">₱394.99</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-11.jpg" alt="Brownie Bread">
+        <h3>Brownie Bread</h3>
+        <p>Dense and chocolatey – the perfect hybrid of brownie and loaf.</p>
+        <div class="price">₱367.50</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-12.jpeg" alt="Dusted Loaf">
+        <h3>Dusted Loaf</h3>
+        <p>A rustic loaf with a flour-dusted crust and soft, chewy interior.</p>
+        <div class="price">₱228.67</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+       <div class="product-card specialty">
+        <img src="../static/images/bread-13.jpg" alt="Garlic Parmesan Loaf">
+        <h3>Garlic Parmesan Loaf</h3>
+        <p>Rich, savory loaf infused with roasted garlic and topped with parmesan crust.</p>
+        <div class="price">₱285.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-14.jpg" alt="Olive Focaccia">
+        <h3>Olive Focaccia</h3>
+        <p>Italian-style flatbread drizzled with olive oil and dotted with black olives.</p>
+        <div class="price">₱312.75</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-15.jpg" alt="Cheesy Herb Twist">
+        <h3>Cheesy Herb Twist</h3>
+        <p>A golden twist of soft bread layered with melted cheese and aromatic herbs.</p>
+        <div class="price">₱259.99</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-22.jpg" alt="Tomato Basil Loaf">
+        <h3>Tomato Basil Loaf</h3>
+        <p>Soft artisan loaf infused with sun-dried tomatoes and fresh basil for a Mediterranean flavor.</p>
+        <div class="price">₱275.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-23.jpg" alt="Spinach Feta Bread">
+        <h3>Spinach Feta Bread</h3>
+        <p>A savory Greek-inspired loaf packed with creamy feta cheese and fresh spinach.</p>
+        <div class="price">₱298.50</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-24.jpg" alt="Rosemary Sea Salt Focaccia">
+        <h3>Rosemary Sea Salt Focaccia</h3>
+        <p>Italian-style flatbread with fragrant rosemary, coarse sea salt, and a crispy golden crust.</p>
+        <div class="price">₱315.75</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card specialty">
+        <img src="../static/images/bread-25.jpg" alt="Truffle Mushroom Loaf">
+        <h3>Truffle Mushroom Loaf</h3>
+        <p>Luxurious artisan bread with earthy mushrooms and a hint of black truffle aroma.</p>
+        <div class="price">₱345.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet best-seller">
+        <img src="../static/images/bread-3.jpg" alt="French Croissants">
+        <h3>French Croissants</h3>
+        <p>Buttery, flaky, and golden – a classic French favorite.</p>
+        <div class="price">₱447.44</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet best-seller">
+        <img src="../static/images/bread-7.jpg" alt="Banana Bread">
+        <h3>Banana Bread</h3>
+        <p>Moist and sweet with real ripe bananas and a hint of vanilla.</p>
+        <div class="price">₱267.79</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet best-seller">
+        <img src="../static/images/bread-18.jpg" alt="Chocolate Brioche">
+        <h3>Chocolate Brioche</h3>
+        <p>Rich and buttery brioche bread with swirls of smooth chocolate filling.</p>
+        <div class="price">₱135.50</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+      <div class="product-card sweet best-seller">
+        <img src="../static/images/bread-21.jpg" alt="Ube Cheese Pandesal">
+        <h3>Ube Cheese Pandesal</h3>
+        <p>Soft Filipino bread filled with creamy ube halaya and melted cheese.</p>
+        <div class="price">₱10.00</div>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" max="10" value="1">
+        </div>
+        <a href="checkout.html" class="btn-action">Buy Now</a>
+        <a href="order.html" class="btn-action">Add to Order</a>
+      </div>
+
+
+    </div>
+
+
+    <a href="order.html" class="cart-icon" title="View Order">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
+
+  </section>
+
+  <footer>
+    &copy; 2025 Pan de Espesyal. All Rights Reserved.
+  </footer>
+
+<script src="{{ url_for('static', filename='js/category.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/products.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/bestseller.js') }}" defer></script>
+
+</body>
+</html>

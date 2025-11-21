@@ -1,0 +1,119 @@
+ body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f6f4;
+      margin: 0;
+      color: #333;
+    }
+    header {
+      background-color: #ff9650;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    nav {
+      background-color: #FF7F50;
+      text-align: center;
+      padding: 12px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #FF7F50;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    main {
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #FF7F50;
+      margin-bottom: 25px;
+    }
+    .order-summary {
+      margin-bottom: 30px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .order-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .order-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .item-name {
+      font-weight: 600;
+    }
+    .item-details {
+      color: #555;
+      font-size: 14px;
+    }
+    .total-section {
+      margin-top: 20px;
+      text-align: right;
+      font-weight: 700;
+      color: #FF7F50;
+      font-size: 18px;
+    }
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    form button {
+      margin-top: 20px;
+      background-color: #ff9650;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    form button:hover {
+      background-color: #FF7F50;
+      transform: scale(1.02);
+    }
+    .order-confirmation {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #c1e1c1;
+      border-radius: 6px;
+      color: #1b5e20;
+      font-weight: 600;
+      text-align: center;
+    }

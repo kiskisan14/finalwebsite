@@ -1,0 +1,408 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url("../static/images/background1.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* The blurry overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2); /* light transparent overlay */
+      backdrop-filter: blur(8px); /* Adjust blur level */
+      z-index: 0;
+    }
+
+    header, nav, footer, .login-box {
+      position: relative;
+      z-index: 1; /* make sure content appears above blur layer */
+    }
+
+    header {
+      background-color: rgba(255, 150, 80, 0.95);
+      color: white;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background-color: rgba(255, 127, 80, 0.95);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 18px;
+      margin: 8px 15px;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #fff;
+      color: #FF7F50;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .login-box {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .login-box:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      color: #FF7F50;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 500;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      border-color: #FF7F50;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      background-color: #ff9650;
+      color: white;
+      border: none;
+      font-weight: 600;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #FF7F50;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: rgba(255, 127, 80, 0.95);
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 61px;
+    }
+
+    /* Applies only on the register page */
+.register-page {
+  font-family: 'Poppins', sans-serif;
+  background: url("../static/images/background1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-page main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Frosted-glass effect box */
+.register-box {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 50px 45px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.register-box h2 {
+  color: #ff7f50;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Inputs and button same as before */
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  border-color: #ff9650;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #ff9650;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #FF7F50;
+  transform: scale(1.02);
+}
+
+.register-text {
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+.register-link {
+  color: #FF7F50;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .register-box {
+    padding: 35px 25px;
+    max-width: 90%;
+  }
+}
+
+/* Match select dropdown with input design */
+select {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: white;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+select:focus {
+  border-color: #ff9650;
+}
+
+/* Main container for login + reviews */
+.login-main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  padding: 50px 20px;
+  flex-wrap: wrap; /* Wrap on smaller screens */
+  z-index: 1; /* Above blur overlay */
+}
+
+/* Adjust login box to match current frosted-glass style */
+.login-box {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* Reviews Box next to login form */
+.reviews-box {
+  max-width: 400px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* Reviews section inside the box */
+.reviews-box h2 {
+  color: #FF7F50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Carousel styling */
+.reviews-carousel {
+  position: relative;
+  overflow: hidden;
+  height: 160px;
+}
+
+.review {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.review.active {
+  opacity: 1;
+}
+
+.review-text {
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.stars {
+  font-size: 20px;
+  color: #ffb347;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.review-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff9650;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .login-main {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .login-box, .reviews-box {
+    max-width: 90%;
+    margin-bottom: 30px;
+  }
+}
+
+/* Hover effect for reviews box */
+.reviews-box:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+/* Stars animation */
+.stars {
+  font-size: 20px;
+  color: #ffb347;
+  margin-bottom: 5px;
+  text-align: center;
+  display: inline-block;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 2px #ffb347, 0 0 5px #ffb347; }
+  50% { text-shadow: 0 0 4px #ffb347, 0 0 10px #ffb347; }
+  100% { text-shadow: 0 0 2px #ffb347, 0 0 5px #ffb347; }
+}
+
+/* Smooth fade transition for reviews */
+.review {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.review.active {
+  opacity: 1;
+}
+
+/* Optional: add subtle slide-in effect */
+.review.active {
+  animation: slideFade 0.8s ease-in-out;
+}
+
+@keyframes slideFade {
+  0% { transform: translateX(-60%) translateY(0); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+}

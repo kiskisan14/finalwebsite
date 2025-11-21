@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pan de Espesyal | Freshly Baked Every Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }} ">
+
+</head>
+<body>
+
+  <header>
+    Pan de Espesyal
+  </header>
+
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    {% if session.get('role') == 'customer' %}
+      <a href="{{ url_for('customer') }}">Customer</a>
+    {% endif %}
+  </nav>
+
+  <section>
+    <h2>Welcome to Pan de Espesyal</h2>
+    <p>Where every loaf is crafted with love and baked to perfection.</p>
+    <img src="../static/images/background.png" alt="Freshly Baked Bread" class="welcome-image">
+    <br><br>
+    <a href="products.html" class="order-btn">Order Now</a>
+  </section>
+
+  <footer>
+    &copy; 2025 Pan de Espesyal. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

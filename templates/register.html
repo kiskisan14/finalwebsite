@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - Pan de Espesyal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body>
+  <header>Pan de Espesyal</header>
+
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav>
+
+  <main>
+    <div class="login-box">
+      <h2>Create an Account</h2>
+
+      <!-- 📝 Register Form -->
+      <form action="{{ url_for('do_register') }}" method="post">
+
+        <label for="new_username">Username</label>
+        <input type="text" id="new_username" name="new_username" required>
+
+        <label for="new_password">Password</label>
+        <input type="password" id="new_password" name="new_password" required>
+
+        <!-- 🌐 Role Selection -->
+        <label for="role">Select Role</label>
+        <select id="role" name="role" required>
+          <option value="customer" selected>Customer</option>
+          <option value="admin" {% if admin_exists %}disabled{% endif %}>Admin (limited)</option>
+        </select>
+        {% if admin_exists %}
+          <p class="role-note">Admin account already exists. Please register as a customer.</p>
+        {% endif %}
+
+        <button type="submit">Register</button>
+      </form>
+
+      <!-- ⚠️ Error Message -->
+      {% if error %}
+      <p style="color: red; text-align: center;">{{ error }}</p>
+      {% endif %}
+
+      <p class="register-text">
+        Already have an account?
+        <a href="{{ url_for('login') }}" class="register-link">Login here</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Pan de Espesyal. All rights reserved.
+  </footer>
+</body>
+</html>
